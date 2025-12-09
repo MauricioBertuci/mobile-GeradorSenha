@@ -1,8 +1,9 @@
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
 import { useState } from 'react';
 import {styles} from './style'
 import Slider from '@react-native-community/slider';
 import Logo from "../../assets/logo.png"
+import { ModalPassword } from '../Modal';
 
 // let charset = 
 //   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*"
@@ -27,6 +28,7 @@ const charset = letraMaiusculas + letraMinusculas + numeros + simbolos
 export default function App() {
   const [size, setSize] = useState(13) // Valor que sempre vai abrir "PADRÃO"
   const [passWordValue, setPassWordValue] = useState("")
+  const [modalVisible, setModalVisible] = useState(false)
 
   // Função para gerar senha
   function generatePassWord() {
@@ -37,6 +39,7 @@ export default function App() {
     }
     console.log(password)
     setPassWordValue(password)
+    setModalVisible(true)
     
   }
 
@@ -63,9 +66,13 @@ export default function App() {
         <Text style={styles.buttonText}>Gerar senha</Text>
       </TouchableOpacity>
 
-      <View>
-        <Text>{passWordValue}</Text>
-      </View>
+      <Modal visible={modalVisible} animationType="fade" transparent={true}>
+        <ModalPassword 
+          password={passWordValue} // Exibir o passowrd gerado
+          handleClose={() => setModalVisible(false)} // fechar o popup
+        ></ModalPassword>
+      </Modal>
+
     </View>
   );
 }
